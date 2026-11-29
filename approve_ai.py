@@ -66,16 +66,24 @@ def group_menu(session, manufacturer, category):
 
 def approve_all_sure(session):
     """Zatwierdza naraz wszystkie grupy, w których każdy produkt ma wysoką pewność."""
-    sure_products = []
-    for _, _, items in list_suggestion_groups(session):
-        if count_levels(items)[1] == 0:
-            sure_products.extend(items)
+    sure_groups = [
+        (manufacturer, category, items)
+        for manufacturer, category, items in list_suggestion_groups(session)
+        if count_levels(items)[1] == 0
+    ]
+    sure_products = [product for _, _, items in sure_groups for product in items]
 
     if not sure_products:
         print("Nie ma grup z samymi pewnymi podpowiedziami.")
         return
 
-    answer = input(f"Zatwierdzić {len(sure_products)} produktów z grup z samą wysoką pewnością? (T/N): ").strip().upper()
+    print("\nGrupy, które zostaną zatwierdzone bez przeglądania produktów:")
+    for manufacturer, category, items in sure_groups:
+        print(f"  - {manufacturer} / {category} ({len(items)} prod.)")
+    print("Uwaga: wysoka pewność to ocena AI, a nie gwarancja. Jeśli nie jesteś pewien grupy, anuluj (N)")
+    print("i wejdź w nią po numerze, żeby zobaczyć produkty.")
+
+    answer = input(f"Zatwierdzić {len(sure_products)} produktów z tych grup? (T/N): ").strip().upper()
     if answer == "T":
         print(f"Zatwierdzono: {approve_suggestions(session, sure_products)} produktów.")
     else:
@@ -106,9 +114,9 @@ while True:
         print(f"{number}. {manufacturer} / {category} ({len(items)} prod.){note}")
 
     toggle = "wszystkie grupy" if only_to_check else "tylko do sprawdzenia"
-    answer = input(
-        f"\nNumer grupy / [A] zatwierdź wszystkie grupy z samymi pewnymi / [P] pokaż {toggle} / [K] koniec: "
-    ).strip().upper()
+    print("\nWpisz numer grupy, żeby zobaczyć jej produkty (tam zatwierdzisz je lub odrzucisz).")
+    print("[A] zatwierdza bez przeglądania grupy z wysoką pewnością AI (to ocena AI, nie gwarancja).")
+    answer = input(f"Numer grupy / [A] zatwierdź grupy z wysoką pewnością / [P] pokaż {toggle} / [K] koniec: ").strip().upper()
 
     if answer == "K" or answer == "":
         break
