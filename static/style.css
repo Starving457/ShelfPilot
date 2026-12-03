@@ -1,0 +1,97 @@
+:root {
+    --tlo: #12151a;
+    --tlo-naglowka: #0b0d11;
+    --tekst: #e8ecf1;
+    --tekst-przygaszony: #8d99ab;
+    --przycisk-gora: #2f3d52;
+    --przycisk-dol: #1c2533;
+    --ramka: #3a4960;
+    --akcent: #4da3ff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    margin: 0;
+    background: var(--tlo);
+    color: var(--tekst);
+}
+
+header {
+    background: var(--tlo-naglowka);
+    border-bottom: 1px solid #232b36;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a.home-link {
+    color: var(--tekst);
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--akcent);
+    border-radius: 8px;
+    padding: 6px 14px;
+}
+
+header a.home-link:hover {
+    background: var(--akcent);
+    color: #0b0d11;
+}
+
+header .app-name {
+    color: var(--tekst-przygaszony);
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    color: var(--tekst);
+}
+
+.big-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+a.big-button {
+    flex: 1 1 300px;
+    display: block;
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--tekst);
+    background: linear-gradient(160deg, var(--przycisk-gora), var(--przycisk-dol));
+    border: 2px solid var(--ramka);
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+
+a.big-button:hover {
+    border-color: var(--akcent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(77, 163, 255, 0.25);
+}
+
+.small-link {
+    margin-top: 40px;
+    text-align: right;
+}
+
+.small-link a {
+    color: var(--tekst-przygaszony);
+}
+
+.small-link a:hover {
+    color: var(--akcent);
+}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Co chcesz zrobić?</h1>
+
+<div class="big-buttons">
+    <a class="big-button" href="{{ url_for('products_and_racks') }}">Produkty i regały</a>
+    <a class="big-button" href="{{ url_for('inventory') }}">Inwentaryzacja</a>
+</div>
+
+<p class="small-link">
+    <a href="{{ url_for('management') }}">Zarządzanie</a>
+</p>
+{% endblock %}
