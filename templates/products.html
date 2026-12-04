@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Produkty i regały - ShelfPilot{% endblock %}
+
+{% block content %}
+<h1>Produkty i regały</h1>
+
+<form class="search-form" method="get" action="{{ url_for('products_and_racks') }}">
+    <input type="text" name="q" value="{{ query }}" autofocus
+           placeholder="Kod, EAN, nazwa, producent lub kategoria">
+    <button type="submit">Szukaj</button>
+</form>
+
+{% if searched and not query %}
+    <p class="message">Wpisz kod, EAN, nazwę, producenta lub kategorię.</p>
+{% elif query and total == 0 %}
+    <p class="message">Nic nie znaleziono.</p>
+{% elif query %}
+    {% if total > max_results %}
+        <p class="message">Znaleziono {{ total }} produktów, pokazuję pierwsze {{ max_results }}. Wpisz więcej słów, żeby zawęzić wyniki.</p>
+    {% else %}
+        <p class="message">Znaleziono: {{ total }}</p>
+    {% endif %}
+
+    <table class="results">
+        <thead>
+            <tr>
+                <th>Kod</th>
+                <th>Nazwa</th>
+                <th>Producent / kategoria</th>
+                <th>Stan WAPRO</th>
+                <th>Regał</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ row.product.code }}</td>
+                <td>{{ row.product.name }}</td>
+                <td>{{ row.product.manufacturer or "-" }} / {{ row.product.category or "-" }}</td>
+                <td>{{ row.product.wapro_quantity if row.product.wapro_quantity is not none else "-" }}</td>
+                <td>
+                    {% if row.locations %}
+                        {{ row.locations | join(", ") }}
+                    {% else %}
+                        <span class="muted">brak regału</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

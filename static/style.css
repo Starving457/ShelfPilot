@@ -95,3 +95,72 @@ a.big-button:hover {
 .small-link a:hover {
     color: var(--akcent);
 }
+
+/* Wyszukiwarka i tabela wyników */
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    font-size: 20px;
+    padding: 12px 14px;
+    color: var(--tekst);
+    background: var(--tlo-naglowka);
+    border: 2px solid var(--ramka);
+    border-radius: 10px;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--akcent);
+}
+
+button {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 12px 26px;
+    color: var(--tekst);
+    background: linear-gradient(160deg, var(--przycisk-gora), var(--przycisk-dol));
+    border: 2px solid var(--ramka);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--akcent);
+}
+
+.message {
+    color: var(--tekst-przygaszony);
+}
+
+.muted {
+    color: var(--tekst-przygaszony);
+}
+
+table.results {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+table.results th {
+    text-align: left;
+    color: var(--tekst-przygaszony);
+    border-bottom: 2px solid var(--ramka);
+    padding: 8px 10px;
+}
+
+table.results td {
+    border-bottom: 1px solid #232b36;
+    padding: 10px;
+    vertical-align: top;
+}
+
+table.results tr:hover td {
+    background: #1a2029;
+}
