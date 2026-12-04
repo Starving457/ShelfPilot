@@ -79,3 +79,26 @@ def test_search_dziala_dla_produktu_bez_producenta(session):
     wyniki = search_products(session, "Lornetka")
 
     assert [p.code for p in wyniki] == ["A1"]
+
+def test_search_nie_rozroznia_wielkosci_polskich_liter(session):
+    session.add(Product(code="A1", name="Łuski do przeładowywania", manufacturer="Lapua", category="Akcesoria", wapro_quantity=1))
+    session.commit()
+
+    assert [p.code for p in search_products(session, "łuski")] == ["A1"]
+    assert [p.code for p in search_products(session, "Łuski")] == ["A1"]
+    assert [p.code for p in search_products(session, "ŁUSKI")] == ["A1"]
+
+
+def test_search_nie_rozroznia_wielkosci_liter_w_kodzie(session):
+    session.add(Product(code="ABC123", name="Lornetka", wapro_quantity=1))
+    session.commit()
+
+    assert [p.code for p in search_products(session, "abc123")] == ["ABC123"]
+
+
+def test_search_puste_pole_zwraca_pusta_liste(session):
+    session.add(Product(code="A1", name="Lornetka", wapro_quantity=1))
+    session.commit()
+
+    assert search_products(session, "") == []
+    assert search_products(session, "   ") == []
