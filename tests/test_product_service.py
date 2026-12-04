@@ -39,3 +39,43 @@ def test_search_brak_wynikow(session):
     wyniki = search_products(session, "COSNIEISTNIEJACEGO")
 
     assert wyniki == []
+
+
+def test_search_po_producencie(session):
+    session.add(Product(code="A1", name="Model X 8x42", manufacturer="Vortex", category="Lornetki", wapro_quantity=1))
+    session.add(Product(code="A2", name="Model Y 10x42", manufacturer="Zeiss", category="Lornetki", wapro_quantity=1))
+    session.commit()
+
+    wyniki = search_products(session, "Vortex")
+
+    assert [p.code for p in wyniki] == ["A1"]
+
+
+def test_search_po_kategorii(session):
+    session.add(Product(code="A1", name="Model X", manufacturer="Vortex", category="Lornetki", wapro_quantity=1))
+    session.add(Product(code="A2", name="Model Y", manufacturer="Vortex", category="Lunety celownicze", wapro_quantity=1))
+    session.commit()
+
+    wyniki = search_products(session, "Lunety")
+
+    assert [p.code for p in wyniki] == ["A2"]
+
+
+def test_search_producent_i_slowo_z_nazwy(session):
+    session.add(Product(code="A1", name="Diamondback 8x32", manufacturer="Vortex", category="Lornetki", wapro_quantity=1))
+    session.add(Product(code="A2", name="Viper 8x32", manufacturer="Vortex", category="Lornetki", wapro_quantity=1))
+    session.add(Product(code="A3", name="Diamondback 8x32", manufacturer="Zeiss", category="Lornetki", wapro_quantity=1))
+    session.commit()
+
+    wyniki = search_products(session, "Vortex Diamondback")
+
+    assert [p.code for p in wyniki] == ["A1"]
+
+
+def test_search_dziala_dla_produktu_bez_producenta(session):
+    session.add(Product(code="A1", name="Lornetka bez klasyfikacji", wapro_quantity=1))
+    session.commit()
+
+    wyniki = search_products(session, "Lornetka")
+
+    assert [p.code for p in wyniki] == ["A1"]
