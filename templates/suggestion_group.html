@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ manufacturer }} / {{ category }} - ShelfPilot{% endblock %}
+
+{% block content %}
+<p class="back-link"><a href="{{ url_for('suggestions') }}">&larr; Wszystkie grupy</a></p>
+<h1>{{ manufacturer }} / {{ category }}</h1>
+
+{% if message %}
+    <p class="notice">{{ message }}</p>
+{% endif %}
+
+{% if not rows %}
+    <p class="message">Ta grupa jest już rozpatrzona.</p>
+{% else %}
+    <form method="post" action="{{ url_for('suggestion_group', producent=manufacturer, kategoria=category) }}">
+        <p class="toolbar">
+            <button class="approve" type="submit" name="action" value="approve_selected">Zatwierdź zaznaczone</button>
+            <button class="reject" type="submit" name="action" value="reject_selected">Odrzuć zaznaczone</button>
+            <button class="approve" type="submit" name="action" value="approve_all"
+                    onclick="return confirm('Zatwierdzić wszystkie {{ rows | length }} produkty z tej grupy?')">Zatwierdź wszystkie ({{ rows | length }})</button>
+            <button class="reject" type="submit" name="action" value="reject_all"
+                    onclick="return confirm('Odrzucić wszystkie {{ rows | length }} produkty z tej grupy?')">Odrzuć wszystkie ({{ rows | length }})</button>
+        </p>
+
+        <table class="results">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="select-all" title="Zaznacz wszystkie"></th>
+                    <th>Kod</th>
+                    <th>Nazwa</th>
+                    <th>Pewność AI</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td><input type="checkbox" name="ids" value="{{ row.product.id }}"></td>
+                    <td>{{ row.product.code }}</td>
+                    <td>{{ row.product.name }}</td>
+                    <td>
+                        {% if row.confidence == "high" %}
+                            <span class="muted">wysoka</span>
+                        {% elif row.confidence == "medium" %}
+                            <span class="tag tag-check">średnia</span>
+                        {% else %}
+                            <span class="tag tag-bad">niska</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </form>
+
+    <script>
+        // Pole w nagłówku tabeli zaznacza albo odznacza wszystkie produkty naraz
+        document.getElementById("select-all").addEventListener("change", function (event) {
+            document.querySelectorAll("input[name=ids]").forEach(function (box) {
+                box.checked = event.target.checked;
+            });
+        });
+    </script>
+{% endif %}
+{% endblock %}

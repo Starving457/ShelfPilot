@@ -164,3 +164,137 @@ table.results td {
 table.results tr:hover td {
     background: #1a2029;
 }
+
+/* Zarządzanie i zatwierdzanie podpowiedzi AI */
+
+.back-link {
+    margin: 0 0 -10px 0;
+}
+
+.back-link a {
+    color: var(--tekst-przygaszony);
+}
+
+.back-link a:hover {
+    color: var(--akcent);
+}
+
+main a {
+    color: var(--akcent);
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+main a.menu-item {
+    display: block;
+    padding: 18px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--tekst);
+    text-decoration: none;
+    background: linear-gradient(160deg, var(--przycisk-gora), var(--przycisk-dol));
+    border: 2px solid var(--ramka);
+    border-radius: 12px;
+}
+
+main a.menu-item:hover {
+    border-color: var(--akcent);
+}
+
+.badge {
+    margin-left: 10px;
+    padding: 3px 10px;
+    font-size: 15px;
+    color: #0b0d11;
+    background: var(--akcent);
+    border-radius: 12px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+main a.button-link {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--tekst);
+    text-decoration: none;
+    background: linear-gradient(160deg, var(--przycisk-gora), var(--przycisk-dol));
+    border: 2px solid var(--ramka);
+    border-radius: 10px;
+}
+
+main a.button-link:hover {
+    border-color: var(--akcent);
+}
+
+.toolbar button {
+    font-size: 17px;
+    padding: 10px 18px;
+}
+
+button.approve {
+    border-color: #2e7d4f;
+}
+
+button.approve:hover {
+    border-color: #4fd88a;
+    box-shadow: 0 0 12px rgba(79, 216, 138, 0.25);
+}
+
+button.reject {
+    border-color: #8a3a3a;
+}
+
+button.reject:hover {
+    border-color: #ff7b7b;
+    box-shadow: 0 0 12px rgba(255, 123, 123, 0.2);
+}
+
+.notice {
+    padding: 12px 16px;
+    color: #b8f0cf;
+    background: #14261d;
+    border: 1px solid #2e7d4f;
+    border-radius: 10px;
+}
+
+.warning {
+    padding: 12px 16px;
+    color: #ffe2a8;
+    background: #2a2314;
+    border: 1px solid #8a6d2a;
+    border-radius: 10px;
+}
+
+.tag {
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.tag-check {
+    color: #ffe2a8;
+    background: #3a2f14;
+}
+
+.tag-bad {
+    color: #ffb3b3;
+    background: #3a1c1c;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}

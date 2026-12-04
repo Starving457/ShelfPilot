@@ -6,7 +6,9 @@ from services.location_service import add_product_to_location, create_location
 
 
 @pytest.fixture
-def client():
+def client(session, monkeypatch):
+    """Klient testowy na tymczasowej bazie w pamięci (nie na prawdziwym shelfpilot.db)."""
+    monkeypatch.setattr("app.SessionLocal", lambda: session)
     return app.test_client()
 
 

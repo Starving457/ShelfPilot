@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Zarządzanie - ShelfPilot{% endblock %}
+
+{% block content %}
+<h1>Zarządzanie</h1>
+
+<div class="menu-list">
+    <a class="menu-item" href="{{ url_for('suggestions') }}">
+        Zatwierdzanie podpowiedzi AI
+        {% if waiting %}
+            <span class="badge">{{ waiting }} do sprawdzenia</span>
+        {% else %}
+            <span class="muted">(nic nie czeka)</span>
+        {% endif %}
+    </a>
+</div>
+
+<p class="muted">Kolejne opcje (regały, aktualizacja z WAPRO, ręczne dodanie produktu) pojawią się tutaj później.</p>
+{% endblock %}

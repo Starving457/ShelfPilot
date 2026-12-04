@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Zatwierdzenie pewnych grup - ShelfPilot{% endblock %}
+
+{% block content %}
+<p class="back-link"><a href="{{ url_for('suggestions') }}">&larr; Wszystkie grupy</a></p>
+<h1>Zatwierdzenie grup z wysoką pewnością</h1>
+
+{% if not groups %}
+    <p class="message">Nie ma grup, w których wszystkie podpowiedzi mają wysoką pewność.</p>
+{% else %}
+    <p class="warning">
+        Uwaga: wysoka pewność to ocena AI, a nie gwarancja. Te grupy zostaną zatwierdzone
+        bez przeglądania produktów. Jeśli nie jesteś pewien którejś grupy, anuluj i wejdź w nią
+        z listy, żeby zobaczyć jej produkty.
+    </p>
+
+    <table class="results">
+        <thead>
+            <tr>
+                <th>Producent</th>
+                <th>Kategoria</th>
+                <th>Produkty</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for manufacturer, category, count in groups %}
+            <tr>
+                <td>{{ manufacturer }}</td>
+                <td>{{ category }}</td>
+                <td>{{ count }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <form class="toolbar" method="post" action="{{ url_for('suggestions_sure') }}">
+        <button class="approve" type="submit">Zatwierdź {{ total }} produktów z tych grup</button>
+        <a class="button-link" href="{{ url_for('suggestions') }}">Anuluj</a>
+    </form>
+{% endif %}
+{% endblock %}

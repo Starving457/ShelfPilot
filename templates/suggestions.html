@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Podpowiedzi AI - ShelfPilot{% endblock %}
+
+{% block content %}
+<p class="back-link"><a href="{{ url_for('management') }}">&larr; Zarządzanie</a></p>
+<h1>Podpowiedzi AI do zatwierdzenia</h1>
+
+{% if message %}
+    <p class="notice">{{ message }}</p>
+{% endif %}
+
+{% if not groups %}
+    {% if only_to_check %}
+        <p class="message">Nie ma grup do sprawdzenia.
+            <a href="{{ url_for('suggestions') }}">Pokaż wszystkie grupy</a></p>
+    {% else %}
+        <p class="message">Nie ma podpowiedzi AI do rozpatrzenia.</p>
+    {% endif %}
+{% else %}
+    <p class="message">
+        {{ "Do sprawdzenia" if only_to_check else "Czeka" }}: {{ total }} produktów w {{ groups | length }} grupach.
+        Kliknij grupę, żeby zobaczyć jej produkty i je zatwierdzić albo odrzucić.
+    </p>
+
+    <p class="toolbar">
+        {% if only_to_check %}
+            <a class="button-link" href="{{ url_for('suggestions') }}">Pokaż wszystkie grupy</a>
+        {% else %}
+            <a class="button-link" href="{{ url_for('suggestions', tylko_do_sprawdzenia=1) }}">Pokaż tylko do sprawdzenia</a>
+        {% endif %}
+        {% if sure_products %}
+            <a class="button-link" href="{{ url_for('suggestions_sure') }}">Zatwierdź grupy z wysoką pewnością AI ({{ sure_products }})</a>
+        {% endif %}
+    </p>
+
+    <table class="results">
+        <thead>
+            <tr>
+                <th>Producent</th>
+                <th>Kategoria</th>
+                <th>Produkty</th>
+                <th>Do sprawdzenia</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for group in groups %}
+            <tr>
+                <td><a href="{{ url_for('suggestion_group', producent=group.manufacturer, kategoria=group.category) }}">{{ group.manufacturer }}</a></td>
+                <td><a href="{{ url_for('suggestion_group', producent=group.manufacturer, kategoria=group.category) }}">{{ group.category }}</a></td>
+                <td>{{ group.product_count }}</td>
+                <td>
+                    {% if group.to_check_count %}
+                        <span class="tag tag-check">{{ group.to_check_count }}</span>
+                    {% else %}
+                        <span class="muted">0</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}
